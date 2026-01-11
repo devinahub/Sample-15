@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Now Playing: My Heart 🎵</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* Gradient background like a music app */
+            background: linear-gradient(180deg, #4A1A4A 0%, #2D0B37 100%);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: white;
+            overflow: hidden;
+        }
+
+        .player-card {
+            width: 85%;
+            max-width: 340px;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        /* SPINNING ALBUM COVER */
+        .album-art {
+            width: 240px;
+            height: 240px;
+            margin: 0 auto 30px;
+            border-radius: 15px; /* Square with rounded corners like Spotify */
+            background: url('https://picsum.photos/id/1025/500/500') center/cover;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            transition: transform 0.5s ease;
+        }
+
+        .track-info {
+            text-align: left;
+            margin-bottom: 25px;
+        }
+
+        .track-info h2 { 
+            margin: 0; 
+            font-size: 1.4rem; 
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .track-info p { 
+            margin: 5px 0 0; 
+            color: #D4AF37; /* Gold accent */
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        /* PROGRESS BAR */
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 2px;
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        .progress-fill {
+            width: 75%; /* Manual progress display */
+            height: 100%;
+            background: #D4AF37;
+            border-radius: 2px;
+        }
+
+        .time-stamps {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: #b3b3b3;
+            margin-bottom: 30px;
+        }
+
+        /* CONTROL BUTTONS */
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .icon {
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .icon:hover { color: #D4AF37; }
+
+        .play-pause {
+            width: 60px;
+            height: 60px;
+            background: white;
+            color: black;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .lyrics {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #b3b3b3;
+            font-style: italic;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="player-card">
+        <div class="album-art" id="art"></div>
+        
+        <div class="track-info">
+            <h2 id="songTitle">Perfect (Our Version)</h2>
+            <p id="artistName">Ed Sheeran & You</p>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
+        <div class="time-stamps">
+            <span>2:14</span>
+            <span>∞</span> </div>
+
+        <div class="controls">
+            <span class="icon">🔀</span>
+            <span class="icon">⏮</span>
+            <div class="play-pause icon" onclick="playEffect()">▶</div>
+            <span class="icon">⏭</span>
+            <span class="icon">🔁</span>
+        </div>
+
+        <div class="lyrics">
+            "I found a love, to carry more than just my secrets..."
+        </div>
+    </div>
+
+    <script>
+        function playEffect() {
+            const art = document.getElementById('art');
+            const playBtn = document.querySelector('.play-pause');
+            
+            if (playBtn.innerText === '▶') {
+                playBtn.innerText = '⏸';
+                art.style.transform = 'scale(1.05)';
+            } else {
+                playBtn.innerText = '▶';
+                art.style.transform = 'scale(1)';
+            }
+        }
+    </script>
+</body>
+</html>
